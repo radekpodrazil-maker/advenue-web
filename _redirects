@@ -4,12 +4,12 @@
 # Not redirected on purpose (they return the 404 page): /wp-admin/, /wp-login.php,
 # /xmlrpc.php, /wp-json/, /wp-content/ files and the theme's demo posts from 2016.
 
-/voice-bot                          /weby-e-shopy-vyvoj-aplikaci/        301
-/voice-bot/                         /weby-e-shopy-vyvoj-aplikaci/        301
-/automatizace                       /weby-e-shopy-vyvoj-aplikaci/        301
-/automatizace/                      /weby-e-shopy-vyvoj-aplikaci/        301
-/kandidatomat                       /reference/                          301
-/kandidatomat/                      /reference/                          301
+/voice-bot                          /automatizace-a-ai/                  301
+/voice-bot/                         /automatizace-a-ai/                  301
+/automatizace                       /automatizace-a-ai/                  301
+/automatizace/                      /automatizace-a-ai/                  301
+/kandidatomat                       /naborovy-marketing/                 301
+/kandidatomat/                      /naborovy-marketing/                 301
 /marketing-consulting-pro-maklere   /sprava-reklam-v-online-prostredi/   301
 /marketing-consulting-pro-maklere/  /sprava-reklam-v-online-prostredi/   301
 /2023/01/15/djradeksiml-cz          /reference/                          301
