@@ -52,19 +52,29 @@ GUIDES = ("Návody", "/navody/")
 # which main-menu item is active, breadcrumb trail and structured-data kind.
 PAGES = [
     dict(src="index", path="/", kind="home", nav=None,
-         title="Výkonnostní marketing, e-maily a weby | Advenue digital",
-         description="Spravujeme výkonnostní kampaně, posíláme e-maily, které lidé otevírají, "
-                     "a stavíme weby a aplikace, které prodávají. Úvodní audit zdarma."),
+         title="Kampaně pro e-shopy a generování leadů | Advenue digital",
+         description="Odborníci na e-commerce a lead generation kampaně. Najdeme vám zaměstnance "
+                     "a ušetříme čas díky automatizacím a AI. Úvodní audit zdarma."),
     dict(src="nase-sluzby", path="/nase-sluzby/", kind="page", nav="sluzby", crumbs=[HOME],
-         title="Služby: kampaně, e-maily, weby a aplikace | Advenue digital",
-         description="Kampaně, e-maily, weby a aplikace. Každou službu můžete využít samostatně. "
-                     "Nejvíc ale přinesou, když na sebe navazují."),
+         title="Služby: kampaně, nábor, automatizace a AI | Advenue digital",
+         description="Kampaně pro e-shopy a generování leadů, náborový marketing s Kandidátomatem, "
+                     "automatizace a AI. K tomu e-mail marketing, weby a aplikace."),
     dict(src="sprava-reklam-v-online-prostredi", path="/sprava-reklam-v-online-prostredi/",
          kind="service", nav="sluzby", crumbs=[HOME, SERVICES],
-         service="Správa reklam a online kampaní", min_price=15000,
-         title="Správa reklam a online kampaní | Advenue digital",
-         description="Správa digitálních kampaní v Google Ads, Skliku, na Facebooku, Instagramu "
-                     "a LinkedInu. Řídíme je podle objednávek a poptávek. Od 15 000 Kč měsíčně."),
+         service="Správa reklam pro e-shopy a generování leadů", min_price=15000,
+         title="Správa reklam pro e-shopy a leady | Advenue digital",
+         description="Správa online kampaní v Google Ads, Skliku, na Facebooku a LinkedInu pro "
+                     "e-shopy a firmy, které potřebují poptávky. Od 15 000 Kč měsíčně."),
+    dict(src="naborovy-marketing", path="/naborovy-marketing/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES], service="Náborový marketing",
+         title="Náborový marketing a Kandidátomat | Advenue digital",
+         description="Náborové kampaně na sociálních sítích s naším produktem Kandidátomat. "
+                     "Přivedeme kandidáty, i když práci aktivně nehledají."),
+    dict(src="automatizace-a-ai", path="/automatizace-a-ai/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES], service="Automatizace a zavádění AI",
+         title="Automatizace a zavádění AI do firem | Advenue digital",
+         description="Automatizace v Make, AI chatboti, hlasoví asistenti a zavedení AI do týmu. "
+                     "Ušetříme vaší firmě čas a lidi na rutinní práci."),
     dict(src="e-mail-marketing", path="/e-mail-marketing/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES], service="E-mail marketing",
          title="E-mail marketing a automatizace | Advenue digital",
@@ -162,6 +172,21 @@ def asset_versions():
     return out
 
 
+SERVICE_LINKS = [("s-ads", "E-commerce a leady", "/sprava-reklam-v-online-prostredi/"),
+                 ("s-hr", "Náborový marketing", "/naborovy-marketing/"),
+                 ("s-ai", "Automatizace a AI", "/automatizace-a-ai/"),
+                 ("s-mail", "E-mail marketing", "/e-mail-marketing/"),
+                 ("s-web", "Weby a aplikace", "/weby-e-shopy-vyvoj-aplikaci/")]
+
+
+def jump(path):
+    """Service switcher shown on the service pages (replaces <!--JUMP--> in a fragment)."""
+    links = "\n".join(
+        f'        <a class="{cls}" href="{url}"' + (' aria-current="page"' if url == path else "")
+        + f">{label}</a>" for cls, label, url in SERVICE_LINKS)
+    return f'<nav class="jump" aria-label="Naše služby">\n{links}\n      </nav>'
+
+
 def header(nav_key):
     links = "\n".join(
         f'      <a href="{url}"' + (' aria-current="page"' if key == nav_key else "") + f">{label}</a>"
@@ -186,11 +211,13 @@ FOOTER = """<footer>
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="/"><span>Advenue<small>digital</small></span></a>
-      <p>Výkonnostní marketing, e-mail marketing, weby a aplikace.</p>
+      <p>Kampaně pro e-shopy a generování leadů, náborový marketing, automatizace a AI.</p>
     </div>
     <div>
       <span class="label">Služby</span>
-      <a href="/sprava-reklam-v-online-prostredi/">Výkonnostní marketing</a>
+      <a href="/sprava-reklam-v-online-prostredi/">Kampaně pro e-shopy a leady</a>
+      <a href="/naborovy-marketing/">Náborový marketing</a>
+      <a href="/automatizace-a-ai/">Automatizace a AI</a>
       <a href="/e-mail-marketing/">E-mail marketing</a>
       <a href="/weby-e-shopy-vyvoj-aplikaci/">Weby a aplikace</a>
     </div>
@@ -247,7 +274,8 @@ def organization():
         "@id": ORG_ID,
         "name": "Advenue digital s.r.o.",
         "alternateName": SITE_NAME,
-        "description": "Výkonnostní marketing, e-mail marketing, weby a aplikace.",
+        "description": "Kampaně pro e-shopy a generování leadů, náborový marketing, "
+                       "automatizace a AI, e-mail marketing, weby a aplikace.",
         "url": DOMAIN + "/",
         "image": OG_IMAGE,
         "email": "info@advenue.cz",
@@ -317,6 +345,7 @@ def structured_data(page, body, h1):
 def render(page, assets):
     body = NOT_FOUND_BODY if page["kind"] == "404" else (
         SRC / "pages" / f"{page['src']}.html").read_text(encoding="utf-8")
+    body = body.replace("<!--JUMP-->", jump(page["path"]))
     h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if len(h1s) != 1:
         sys.exit(f"{page['src']}: expected exactly one <h1>, found {len(h1s)}")
