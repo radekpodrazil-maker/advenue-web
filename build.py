@@ -38,6 +38,8 @@ if SITE_ENV not in ("production", "preview"):
     sys.exit(f"SITE_ENV must be 'production' or 'preview', not {SITE_ENV!r}")
 INDEXABLE = SITE_ENV == "production"
 BASE = os.environ.get("BASE_PATH", "").rstrip("/")
+# Google Tag Manager runs only on the production site, so previews never pollute the data.
+GTM_ID = os.environ.get("GTM_ID", "GTM-57FFN5V") if INDEXABLE else ""
 
 OG_IMAGE = DOMAIN + "/assets/og-image.jpg"
 ORG_ID = DOMAIN + "/#organizace"
@@ -241,9 +243,65 @@ FOOTER = """<footer>
   </div>
   <div class="wrap foot">
     <span>© 2026 Advenue digital s.r.o.</span>
-    <span class="foot-links"><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a><a href="https://advenue.cz">advenue.cz</a></span>
+    <span class="foot-links"><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a><button type="button" class="link-btn" data-cookie-settings>Nastavení cookies</button><a href="https://advenue.cz">advenue.cz</a></span>
   </div>
 </footer>"""
+
+# Consent Mode v2: everything except necessary storage is denied until the visitor decides.
+# A stored choice (localStorage "advenue-consent") is applied before GTM loads.
+CONSENT_HEAD = """<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("consent", "default", {ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  analytics_storage: "denied", functionality_storage: "granted", security_storage: "granted", wait_for_update: 500});
+(function () {
+  try {
+    var c = JSON.parse(localStorage.getItem("advenue-consent"));
+    if (c && c.v === 1) {
+      var ads = c.marketing ? "granted" : "denied";
+      gtag("consent", "update", {ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+        analytics_storage: c.analytics ? "granted" : "denied"});
+      dataLayer.push({event: "consent_ready", consent_analytics: !!c.analytics, consent_marketing: !!c.marketing});
+    }
+  } catch (e) {}
+})();
+</script>
+"""
+
+
+def gtm_head():
+    if not GTM_ID:
+        return ""
+    return ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+            "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+            f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>\n")
+
+
+def gtm_body():
+    if not GTM_ID:
+        return ""
+    return (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+            'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n')
+
+
+COOKIE_BAR = """<div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-title" hidden>
+  <div class="cookies-box">
+    <p class="cookies-title" id="cookies-title">Cookies na tomto webu</p>
+    <p>Nezbytné cookies potřebujeme, aby web fungoval. Se statistickými a marketingovými cookies víme, které
+      stránky a kampaně fungují. Ty ukládáme jen s vaším souhlasem. <a href="/ochrana-osobnich-udaju/#cookies">Více informací</a></p>
+    <form class="cookies-pick" id="cookies-pick" hidden>
+      <label><input type="checkbox" checked disabled> <span><b>Nezbytné</b> Bez nich web nefunguje. Vždy zapnuté.</span></label>
+      <label><input type="checkbox" name="analytics"> <span><b>Statistické</b> Google Analytics: jak se web používá.</span></label>
+      <label><input type="checkbox" name="marketing"> <span><b>Marketingové</b> Google Ads, Sklik a Meta: měření a cílení reklamy.</span></label>
+    </form>
+    <div class="cookies-actions">
+      <button type="button" class="btn btn--primary" data-consent="all">Přijmout vše</button>
+      <button type="button" class="btn btn--ghost" data-consent="none">Odmítnout</button>
+      <button type="button" class="btn btn--ghost" data-consent="pick" id="cookies-pick-btn">Nastavení</button>
+    </div>
+  </div>
+</div>"""
 
 NOT_FOUND_BODY = f"""  <div class="wrap">
     <header class="page-head">
@@ -364,7 +422,7 @@ def render(page, assets):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(page['title'])}</title>
+{CONSENT_HEAD}{gtm_head()}<title>{esc(page['title'])}</title>
 <meta name="description" content="{esc(page['description'])}">
 {robots}{canonical_tag}<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{SITE_NAME}">
@@ -384,13 +442,15 @@ def render(page, assets):
 <link rel="stylesheet" href="{assets['site.css']}">
 {preload}{ld_tag}</head>
 <body>
-{header(page['nav'])}
+{gtm_body()}{header(page['nav'])}
 
 <main>
 {body.rstrip()}
 </main>
 
 {FOOTER}
+
+{COOKIE_BAR}
 
 <script src="{assets['site.js']}" defer></script>
 </body>

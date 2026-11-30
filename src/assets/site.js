@@ -184,6 +184,8 @@
       submitBtn.disabled = true;
       submitBtn.firstChild.nodeValue = "Odesílám… ";
       sendToMake(leadData(needs)).then(function () {
+        // Conversion for GTM (GA4 key event, Ads, Meta): fires only after Make accepted the lead.
+        (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", lead_services: needs.join(", ") });
         form.reset();
         document.getElementById("sent").hidden = true;
         ok.hidden = false;
@@ -196,6 +198,52 @@
         submitBtn.firstChild.nodeValue = "Odeslat poptávku\n          ";
       });
     });
+  })();
+
+  // Cookie consent: show the bar until the visitor decides; the footer link reopens it.
+  (function () {
+    var bar = document.getElementById("cookies");
+    if (!bar) return;
+    var pick = document.getElementById("cookies-pick");
+    var pickBtn = document.getElementById("cookies-pick-btn");
+    var KEY = "advenue-consent", MAX_AGE = 365 * 24 * 3600 * 1000;
+    function stored() {
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY));
+        return c && c.v === 1 && Date.now() - c.t < MAX_AGE ? c : null;
+      } catch (e) { return null; }
+    }
+    function open(showPick) {
+      var c = stored();
+      pick.elements.analytics.checked = !!(c && c.analytics);
+      pick.elements.marketing.checked = !!(c && c.marketing);
+      pick.hidden = !showPick;
+      pickBtn.textContent = showPick ? "Uložit výběr" : "Nastavení";
+      bar.hidden = false;
+    }
+    function save(analytics, marketing) {
+      var c = { v: 1, t: Date.now(), analytics: analytics, marketing: marketing };
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+      var ads = marketing ? "granted" : "denied";
+      if (window.gtag) gtag("consent", "update", { ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+        analytics_storage: analytics ? "granted" : "denied" });
+      (window.dataLayer = window.dataLayer || []).push({ event: "consent_update",
+        consent_analytics: analytics, consent_marketing: marketing });
+      bar.hidden = true;
+    }
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]");
+      if (!b) return;
+      var kind = b.dataset.consent;
+      if (kind === "all") save(true, true);
+      else if (kind === "none") save(false, false);
+      else if (pick.hidden) open(true);
+      else save(pick.elements.analytics.checked, pick.elements.marketing.checked);
+    });
+    document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
+      b.addEventListener("click", function () { open(true); });
+    });
+    if (!stored()) open(false);
   })();
 
 })();
