@@ -187,6 +187,7 @@ section { padding-block: 5rem; }
 .service li { display: flex; gap: 0.6rem; font-size: 0.98rem; }
 .service li::before { content: "→"; color: var(--dot); font-weight: 500; flex: none; }
 .s-ads { --dot: var(--azure); --wash: var(--azure-wash); }
+.s-lead { --dot: var(--azure); --dot-ink: var(--azure-ink); --wash: var(--azure-wash); }
 .s-mail { --dot: var(--leaf); --wash: var(--leaf-wash); }
 .s-web { --dot: var(--indigo); --wash: var(--indigo-wash); }
 .s-hr { --dot: var(--leaf); --dot-ink: var(--leaf-ink); --wash: var(--leaf-wash); }
