@@ -222,13 +222,16 @@
       bar.hidden = false;
     }
     function save(analytics, marketing) {
+      var prev = stored();
       var c = { v: 1, t: Date.now(), analytics: analytics, marketing: marketing };
       try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
       var ads = marketing ? "granted" : "denied";
       if (window.gtag) gtag("consent", "update", { ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
         analytics_storage: analytics ? "granted" : "denied" });
-      (window.dataLayer = window.dataLayer || []).push({ event: "consent_update",
-        consent_analytics: analytics, consent_marketing: marketing });
+      // GTM fires the Meta pixel on this event, so send it only when marketing consent is newly
+      // granted: re-saving the same choice must not count a second PageView.
+      if (marketing && !(prev && prev.marketing)) (window.dataLayer = window.dataLayer || []).push({
+        event: "consent_update", consent_analytics: analytics, consent_marketing: marketing });
       bar.hidden = true;
     }
     bar.addEventListener("click", function (e) {
