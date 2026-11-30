@@ -39,7 +39,7 @@ if SITE_ENV not in ("production", "preview"):
 INDEXABLE = SITE_ENV == "production"
 BASE = os.environ.get("BASE_PATH", "").rstrip("/")
 # Google Tag Manager runs only on the production site, so previews never pollute the data.
-GTM_ID = os.environ.get("GTM_ID", "GTM-57FFN5V") if INDEXABLE else ""
+GTM_ID = os.environ.get("GTM_ID", "GTM-NC937MH8") if INDEXABLE else ""
 
 OG_IMAGE = DOMAIN + "/assets/og-image.jpg"
 ORG_ID = DOMAIN + "/#organizace"
