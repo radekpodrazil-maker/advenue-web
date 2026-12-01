@@ -90,7 +90,7 @@ PAGES = [
     dict(src="o-nas", path="/o-nas/", kind="page", nav="o-nas", crumbs=[HOME],
          title="O nás | Advenue digital",
          description="O vaše kampaně se starají seniorní specialisté a komunikujete přímo s nimi, "
-                     "bez account managera uprostřed. Digitální agentura z Prahy."),
+                     "bez mezičlánku uprostřed. Digitální agentura z Prahy."),
     dict(src="reference", path="/reference/", kind="page", nav="reference", crumbs=[HOME],
          title="Reference | Advenue digital",
          description="Výběr z našich projektů: weby a kampaně pro absl.cz, SCALL, AutoTarga, "
