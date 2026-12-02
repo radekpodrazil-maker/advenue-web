@@ -87,9 +87,9 @@ PAGES = [
          description="Vyhledávací kampaně, Shopping ads, Performance Max a YouTube řízené podle "
                      "objednávek a poptávek. Správa Google Ads od 15 000 Kč měsíčně."),
     dict(src="sprava-skliku", path="/sprava-skliku/", kind="service", nav="sluzby",
-         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Správa kampaní ve Skliku",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Správa kampaní v Skliku",
          min_price=15000,
-         title="Správa kampaní ve Skliku | Advenue digital",
+         title="Správa kampaní v Skliku | Advenue digital",
          description="Vyhledávání na Seznamu, produktové kampaně se Zbožím.cz, obsahová síť "
                      "a retargeting. Sklik spravujeme jako doplněk ke Google Ads."),
     dict(src="reklama-na-linkedinu", path="/reklama-na-linkedinu/", kind="service", nav="sluzby",
