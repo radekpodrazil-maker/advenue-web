@@ -827,3 +827,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 520px) { .cookies-actions .btn { flex: 1 1 auto; justify-content: center; } }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .link-btn:hover { color: var(--ink); }
+
+/* Service detail pages: process steps under a divider */
+.process { padding-top: 3.5rem; border-top: 1px solid var(--line); }
+.process .section-head { margin-bottom: 2rem; }
+.guide-cta .more { margin-top: 0.25rem; color: var(--paper); }

@@ -49,6 +49,7 @@ FACEBOOK = "https://www.facebook.com/advenuedigi"
 HOME = ("Úvod", "/")
 SERVICES = ("Služby", "/nase-sluzby/")
 GUIDES = ("Návody", "/navody/")
+ADS = ("Správa reklam", "/sprava-reklam-v-online-prostredi/")
 
 # Every page: source fragment, URL, <title> (<= 60 chars), meta description (<= 155 chars),
 # which main-menu item is active, breadcrumb trail and structured-data kind.
@@ -67,6 +68,36 @@ PAGES = [
          title="Správa reklam pro e-shopy a leady | Advenue digital",
          description="Správa online kampaní v Google Ads, Skliku, na Facebooku a LinkedInu pro "
                      "e-shopy a firmy, které potřebují poptávky. Od 15 000 Kč měsíčně."),
+    dict(src="kampane-pro-e-shopy", path="/kampane-pro-e-shopy/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="PPC kampaně pro e-shopy",
+         min_price=15000,
+         title="PPC kampaně pro e-shopy řízené podle PNO | Advenue digital",
+         description="Shopping ads, Performance Max, Sklik se Zbožím.cz a dynamický remarketing. "
+                     "Kampaně pro e-shopy řídíme podle tržeb a PNO. Od 15 000 Kč měsíčně."),
+    dict(src="generovani-poptavek", path="/generovani-poptavek/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Generování poptávek a leadů",
+         min_price=15000,
+         title="Generování poptávek a leadů pro firmy | Advenue digital",
+         description="Kampaně v Google Ads, Skliku, na Facebooku a LinkedInu, které přivádějí "
+                     "poptávky. Leady posíláme rovnou vašemu obchodníkovi do CRM nebo e-mailu."),
+    dict(src="sprava-google-ads", path="/sprava-google-ads/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Správa Google Ads",
+         min_price=15000,
+         title="Správa Google Ads kampaní | Advenue digital",
+         description="Vyhledávací kampaně, Shopping ads, Performance Max a YouTube řízené podle "
+                     "objednávek a poptávek. Správa Google Ads od 15 000 Kč měsíčně."),
+    dict(src="sprava-skliku", path="/sprava-skliku/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Správa kampaní ve Skliku",
+         min_price=15000,
+         title="Správa kampaní ve Skliku | Advenue digital",
+         description="Vyhledávání na Seznamu, produktové kampaně se Zbožím.cz, obsahová síť "
+                     "a retargeting. Sklik spravujeme jako doplněk ke Google Ads."),
+    dict(src="reklama-na-linkedinu", path="/reklama-na-linkedinu/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="Reklama na LinkedInu pro B2B",
+         min_price=15000,
+         title="Reklama na LinkedInu pro B2B firmy | Advenue digital",
+         description="Oslovíme decision makery podle pozice, oboru a firmy. Leadové formuláře "
+                     "na LinkedInu a leady rovnou do vašeho CRM. Úvodní audit zdarma."),
     dict(src="naborovy-marketing", path="/naborovy-marketing/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES], service="Náborový marketing",
          title="Náborový marketing a Kandidátomat | Advenue digital",
@@ -217,7 +248,9 @@ FOOTER = """<footer>
     </div>
     <div>
       <span class="label">Služby</span>
-      <a href="/sprava-reklam-v-online-prostredi/">Kampaně pro e-shopy a leady</a>
+      <a href="/sprava-reklam-v-online-prostredi/">Správa reklam</a>
+      <a href="/kampane-pro-e-shopy/">Kampaně pro e-shopy</a>
+      <a href="/generovani-poptavek/">Generování poptávek</a>
       <a href="/naborovy-marketing/">Náborový marketing</a>
       <a href="/automatizace-a-ai/">Automatizace a AI</a>
       <a href="/e-mail-marketing/">E-mail marketing</a>
@@ -383,10 +416,10 @@ def structured_data(page, body, h1):
             service["offers"] = {"@type": "Offer", "priceSpecification": {
                 "@type": "PriceSpecification", "minPrice": page["min_price"], "priceCurrency": "CZK"}}
         graph.append(service)
-    if kind == "faq":
-        questions = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
-        if not questions:
-            sys.exit("FAQ page has no <summary>/<p> pairs")
+    questions = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
+    if kind == "faq" and not questions:
+        sys.exit("FAQ page has no <summary>/<p> pairs")
+    if questions and kind in ("faq", "service"):
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q),
              "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in questions]})
@@ -403,7 +436,7 @@ def structured_data(page, body, h1):
 def render(page, assets):
     body = NOT_FOUND_BODY if page["kind"] == "404" else (
         SRC / "pages" / f"{page['src']}.html").read_text(encoding="utf-8")
-    body = body.replace("<!--JUMP-->", jump(page["path"]))
+    body = body.replace("<!--JUMP-->", jump(page.get("jump", page["path"])))
     h1s = re.findall(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if len(h1s) != 1:
         sys.exit(f"{page['src']}: expected exactly one <h1>, found {len(h1s)}")
