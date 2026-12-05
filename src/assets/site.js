@@ -153,13 +153,17 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.elements.name, mail = form.elements.email;
-      var problems = [];
-      if (!name.value.trim()) problems.push("vyplňte jméno");
-      if (!mail.value.trim() || !mail.checkValidity()) problems.push("zadejte platný e-mail");
+      var name = form.elements.name, mail = form.elements.email, phone = form.elements.phone;
+      // Name, e-mail and phone are required; a phone needs at least 9 digits.
+      var problems = [], firstBad = null;
+      function check(ok, field, msg) { if (!ok) { problems.push(msg); firstBad = firstBad || field; } }
+      check(name.value.trim(), name, "vyplňte jméno");
+      check(mail.value.trim() && mail.checkValidity(), mail, "zadejte platný e-mail");
+      check(phone.value.replace(/\D/g, "").length >= 9, phone, "zadejte telefon");
       if (problems.length) {
-        err.textContent = "Ještě prosím " + problems.join(" a ") + ".";
-        (problems[0].indexOf("jméno") > -1 ? name : mail).focus();
+        var last = problems.pop();
+        err.textContent = "Ještě prosím " + (problems.length ? problems.join(", ") + " a " : "") + last + ".";
+        firstBad.focus();
         return;
       }
       err.textContent = "";
