@@ -220,10 +220,31 @@ def jump(path):
     return f'<nav class="jump" aria-label="Naše služby">\n{links}\n      </nav>'
 
 
-def header(nav_key):
-    links = "\n".join(
-        f'      <a href="{url}"' + (' aria-current="page"' if key == nav_key else "") + f">{label}</a>"
-        for key, label, url in NAV)
+# Dropdown under "Služby" in the top menu: the three main services.
+NAV_SERVICES = [("Správa online kampaní", "/sprava-reklam-v-online-prostredi/"),
+                ("Lead generation kampaně", "/generovani-poptavek/"),
+                ("Náborový marketing", "/naborovy-marketing/")]
+
+CHEVRON = ('<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" '
+           'aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke-linecap="round" '
+           'stroke-linejoin="round"/></svg>')
+
+
+def header(nav_key, path):
+    def link(key, label, url):
+        a = f'<a href="{url}"' + (' aria-current="page"' if key == nav_key else "") + f">{label}</a>"
+        if key != "sluzby":
+            return "      " + a
+        sub = "\n".join(
+            f'          <a href="{u}"' + (' aria-current="page"' if u == path else "") + f">{l}</a>"
+            for l, u in NAV_SERVICES)
+        return f"""      <div class="nav-drop">
+        {a}<button class="nav-drop-btn" id="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-sub" aria-label="Zobrazit služby">{CHEVRON}</button>
+        <div class="nav-sub" id="nav-sub">
+{sub}
+        </div>
+      </div>"""
+    links = "\n".join(link(*item) for item in NAV)
     return f"""<header class="topbar" id="topbar">
 <div class="wrap wrap--wide">
   <nav class="nav" aria-label="Hlavní navigace">
@@ -475,7 +496,7 @@ def render(page, assets):
 <link rel="stylesheet" href="{assets['site.css']}">
 {preload}{ld_tag}</head>
 <body>
-{gtm_body()}{header(page['nav'])}
+{gtm_body()}{header(page['nav'], page['path'])}
 
 <main>
 {body.rstrip()}

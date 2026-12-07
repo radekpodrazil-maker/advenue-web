@@ -84,6 +84,18 @@ p { margin: 0; }
 .nav-links a:not(.btn):hover { color: var(--ink); }
 .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 500; box-shadow: inset 0 -2px 0 var(--azure); }
 .nav-links .btn { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
+/* "Služby" dropdown: opens on hover, keyboard focus, or the chevron button (touch) */
+.nav-drop { position: relative; display: flex; align-items: center; gap: 0.2rem; }
+.nav-drop-btn { display: inline-grid; place-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; }
+.nav-drop-btn svg { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.nav-sub { position: absolute; top: 100%; left: -1rem; z-index: 10; display: none; padding-top: 0.75rem; }
+.nav-sub::before { content: ""; position: absolute; inset: 0.75rem 0 0; z-index: -1; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -24px rgba(20, 22, 23, 0.45); }
+.nav-drop:hover .nav-sub, .nav-drop:focus-within .nav-sub, .nav-drop.is-open .nav-sub { display: flex; flex-direction: column; min-width: 15.5rem; }
+.nav-drop:hover .nav-drop-btn svg, .nav-drop.is-open .nav-drop-btn svg { transform: rotate(180deg); }
+.nav-links .nav-sub a:not(.btn) { padding: 0.65rem 1rem; white-space: nowrap; color: var(--ink-2); box-shadow: none; }
+.nav-links .nav-sub a:first-child { padding-top: 0.9rem; }
+.nav-links .nav-sub a:last-child { padding-bottom: 0.9rem; }
+.nav-links .nav-sub a:hover, .nav-links .nav-sub a[aria-current="page"] { color: var(--azure-ink); }
 /* Sticky top bar: stays visible while scrolling, gains a hairline once the page moves */
 .topbar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
@@ -112,6 +124,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .nav-links a:not(.btn) { padding-block: 0.9rem; font-size: 1.15rem; color: var(--ink); border-bottom: 1px solid var(--line); }
   .nav-links a[aria-current="page"] { box-shadow: none; color: var(--azure-ink); }
   .nav-links .btn { justify-content: center; margin-top: 1rem; padding: 0.85rem 1.5rem; font-size: 1rem; }
+  /* Mobile: the three services sit indented under "Služby", always visible */
+  .nav-drop { display: block; }
+  .nav-drop > a { display: block; }
+  .nav-drop-btn { display: none; }
+  .nav-sub, .nav-drop:hover .nav-sub { position: static; display: flex; flex-direction: column; min-width: 0; padding: 0; }
+  .nav-sub::before { content: none; }
+  .nav-links .nav-sub a:not(.btn), .nav-links .nav-sub a:first-child, .nav-links .nav-sub a:last-child { padding: 0.75rem 0 0.75rem 1.25rem; font-size: 1rem; color: var(--ink-2); }
+  .nav-links .nav-sub a[aria-current="page"] { color: var(--azure-ink); }
 }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nav.is-open .nav-links { animation: none; } .menu-btn span { transition: none; } }

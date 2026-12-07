@@ -102,6 +102,17 @@
   document.getElementById("nav-links").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); } });
 
+  // "Služby" dropdown: the chevron toggles it for touch and keyboard; outside click or Esc closes it.
+  var drop = document.querySelector(".nav-drop"), dropBtn = document.getElementById("nav-drop-btn");
+  if (drop && dropBtn) {
+    var setDrop = function (open) { drop.classList.toggle("is-open", open); dropBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    dropBtn.addEventListener("click", function () { setDrop(!drop.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!drop.contains(e.target)) setDrop(false); });
+    drop.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drop.classList.contains("is-open")) { e.stopPropagation(); setDrop(false); dropBtn.focus(); }
+    });
+  }
+
   // Contact form: validate, send the lead to the Make.com webhook, and fall back
   if (document.getElementById("form")) (function () {
     // to the visitor's own e-mail when no webhook is set or sending fails.
