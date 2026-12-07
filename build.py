@@ -64,10 +64,10 @@ PAGES = [
                      "automatizace a AI. K tomu e-mail marketing, weby a aplikace."),
     dict(src="sprava-reklam-v-online-prostredi", path="/sprava-reklam-v-online-prostredi/",
          kind="service", nav="sluzby", crumbs=[HOME, SERVICES],
-         service="Správa reklam pro e-shopy a generování leadů", min_price=15000,
-         title="Správa reklam pro e-shopy a leady | Advenue digital",
-         description="Správa online kampaní v Google Ads, Skliku, na Facebooku a LinkedInu pro "
-                     "e-shopy a firmy, které potřebují poptávky. Od 15 000 Kč měsíčně."),
+         service="Správa reklam pro e-shopy", min_price=15000,
+         title="Správa reklam pro e-shopy | Advenue digital",
+         description="Správa online kampaní pro e-shopy v Google Ads, Skliku, na Facebooku, "
+                     "Instagramu a LinkedInu. Od 15 000 Kč měsíčně."),
     dict(src="kampane-pro-e-shopy", path="/kampane-pro-e-shopy/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES, ADS], jump=ADS[1], service="PPC kampaně pro e-shopy",
          min_price=15000,
