@@ -167,7 +167,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 .chip b { font-family: var(--f-display); font-weight: 500; font-size: 0.95rem; line-height: 1.2; }
 .chip i { font-style: normal; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.chip--ads i { color: var(--azure-ink); }
+.chip--ppc i { color: var(--azure-ink); }
 .chip--web i { color: var(--indigo); }
 .chip--mail i { color: var(--leaf-ink); }
 .journey figcaption { font-size: 0.9rem; color: var(--ink-2); margin-top: 0.5rem; }
@@ -206,7 +206,7 @@ section { padding-block: 5rem; }
 .service ul { list-style: none; padding: 0; margin: 0.25rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.5rem; }
 .service li { display: flex; gap: 0.6rem; font-size: 0.98rem; }
 .service li::before { content: "→"; color: var(--dot); font-weight: 500; flex: none; }
-.s-ads { --dot: var(--azure); --wash: var(--azure-wash); }
+.s-ppc { --dot: var(--azure); --wash: var(--azure-wash); }
 .s-lead { --dot: var(--azure); --dot-ink: var(--azure-ink); --wash: var(--azure-wash); }
 .s-mail { --dot: var(--leaf); --wash: var(--leaf-wash); }
 .s-web { --dot: var(--indigo); --wash: var(--indigo-wash); }
@@ -479,15 +479,15 @@ a.guide-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -28px 
 .ui-code .c { color: #7f8db0; }
 .ui-code mark { background: rgba(245, 158, 11, 0.22); color: #ffd27a; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--hl); padding: 0 0.15em; }
 .ui-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 1.2em; align-items: start; }
-.ui-ad { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }
-.ui-ad-top { display: flex; align-items: center; gap: 0.5em; padding: 0.6em 0.7em; font-weight: 600; }
-.ui-ad-top::before { content: ""; width: 1.7em; height: 1.7em; border-radius: 50%; background: linear-gradient(140deg, var(--azure), var(--indigo)); flex: none; }
-.ui-ad-top small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8em; }
-.ui-ad-text { padding: 0 0.7em 0.6em; font-size: 0.92em; }
-.ui-ad-img { aspect-ratio: 4 / 5; max-height: 14em; background: radial-gradient(circle at 70% 30%, rgba(63, 176, 242, 0.75), transparent 55%), linear-gradient(150deg, #0d2350, #3e5fc4); display: grid; place-content: center; color: #ffffff; font-family: var(--f-display); font-weight: 700; font-size: 1.15em; text-align: center; padding: 1em; }
-.ui-ad-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.6em; padding: 0.6em 0.7em; background: #fafbfc; }
-.ui-ad-foot small { display: block; color: var(--ink-2); font-size: 0.8em; }
-.ui-ad-foot .ui-btn--ghost { background: var(--mist); box-shadow: none; padding: 0.4em 0.8em; white-space: nowrap; }
+.ui-post { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; }
+.ui-post-top { display: flex; align-items: center; gap: 0.5em; padding: 0.6em 0.7em; font-weight: 600; }
+.ui-post-top::before { content: ""; width: 1.7em; height: 1.7em; border-radius: 50%; background: linear-gradient(140deg, var(--azure), var(--indigo)); flex: none; }
+.ui-post-top small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8em; }
+.ui-post-text { padding: 0 0.7em 0.6em; font-size: 0.92em; }
+.ui-post-img { aspect-ratio: 4 / 5; max-height: 14em; background: radial-gradient(circle at 70% 30%, rgba(63, 176, 242, 0.75), transparent 55%), linear-gradient(150deg, #0d2350, #3e5fc4); display: grid; place-content: center; color: #ffffff; font-family: var(--f-display); font-weight: 700; font-size: 1.15em; text-align: center; padding: 1em; }
+.ui-post-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.6em; padding: 0.6em 0.7em; background: #fafbfc; }
+.ui-post-foot small { display: block; color: var(--ink-2); font-size: 0.8em; }
+.ui-post-foot .ui-btn--ghost { background: var(--mist); box-shadow: none; padding: 0.4em 0.8em; white-space: nowrap; }
 .ui-mail { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 0.2em 0.75em; padding: 0.85em 1em; border-top: 1px solid var(--line); align-items: start; }
 .ui-mail:first-child { border-top: 0; }
 .ui-mail > i { grid-row: span 3; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--leaf-wash); display: grid; place-content: center; color: var(--leaf-ink); font-weight: 700; }

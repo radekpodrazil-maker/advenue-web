@@ -205,7 +205,7 @@ def asset_versions():
     return out
 
 
-SERVICE_LINKS = [("s-ads", "E-commerce a leady", "/sprava-reklam-v-online-prostredi/"),
+SERVICE_LINKS = [("s-ppc", "E-commerce a leady", "/sprava-reklam-v-online-prostredi/"),
                  ("s-hr", "Náborový marketing", "/naborovy-marketing/"),
                  ("s-ai", "Automatizace a AI", "/automatizace-a-ai/"),
                  ("s-mail", "E-mail marketing", "/e-mail-marketing/"),
@@ -363,7 +363,7 @@ NOT_FOUND_BODY = f"""  <div class="wrap">
       <h1>Tuhle stránku jsme nenašli</h1>
       <p class="lead">Adresa se mohla změnit, nebo v ní je překlep. Zkuste začít od úvodu, nebo nám rovnou napište.</p>
       <nav class="jump" aria-label="Kam dál">
-        <a class="s-ads" href="/sprava-reklam-v-online-prostredi/">Výkonnostní marketing</a>
+        <a class="s-ppc" href="/sprava-reklam-v-online-prostredi/">Výkonnostní marketing</a>
         <a class="s-mail" href="/e-mail-marketing/">E-mail marketing</a>
         <a class="s-web" href="/weby-e-shopy-vyvoj-aplikaci/">Weby a aplikace</a>
         <a class="s-web" href="/navody/">Návody</a>
