@@ -213,8 +213,12 @@ section { padding-block: 5rem; }
 .s-hr { --dot: var(--leaf); --dot-ink: var(--leaf-ink); --wash: var(--leaf-wash); }
 .s-ai { --dot: var(--indigo); --dot-ink: var(--indigo); --wash: var(--indigo-wash); }
 .service-visual { background: var(--wash); border-radius: 24px; padding: 1.5rem; min-width: 0; display: grid; gap: 1rem; }
+/* Flipped row: visual on the left, text on the right, so rows alternate down the page */
+.service--flip { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+.service--flip .service-visual { order: -1; }
 @media (max-width: 860px) {
   .service { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 2.5rem; }
+  .service--flip .service-visual { order: 0; }
 }
 @media (max-width: 460px) { .service ul { grid-template-columns: minmax(0, 1fr); } }
 
