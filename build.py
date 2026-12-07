@@ -107,7 +107,7 @@ PAGES = [
          crumbs=[HOME, SERVICES], service="Automatizace a zavádění AI",
          title="Automatizace a zavádění AI do firem | Advenue digital",
          description="Automatizace v Make, AI chatboti, hlasoví asistenti a zavedení AI do týmu. "
-                     "Zbavíme vaše kolegy rutinní práce."),
+                     "Ušetříme vašemu týmu čas díky chytrým automatizacím."),
     dict(src="e-mail-marketing", path="/e-mail-marketing/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES], service="E-mail marketing",
          title="E-mail marketing a automatizace | Advenue digital",
