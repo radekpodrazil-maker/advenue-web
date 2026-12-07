@@ -205,7 +205,7 @@ def asset_versions():
     return out
 
 
-SERVICE_LINKS = [("s-ppc", "E-commerce a leady", "/sprava-reklam-v-online-prostredi/"),
+SERVICE_LINKS = [("s-ppc", "Kampaně pro e-shopy", "/sprava-reklam-v-online-prostredi/"),
                  ("s-hr", "Náborový marketing", "/naborovy-marketing/"),
                  ("s-ai", "Automatizace a AI", "/automatizace-a-ai/"),
                  ("s-mail", "E-mail marketing", "/e-mail-marketing/"),
