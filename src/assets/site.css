@@ -993,7 +993,7 @@ html, body { overflow-x: clip; }
 
 /* Portrait under the story heading (O nás, construction page) */
 .story-photo { margin: 1.75rem 0 0; display: grid; gap: 0.6rem; max-width: 340px; }
-.story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; background: var(--mist); }
+.story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; background: var(--mist); }
 .story-photo figcaption { font-size: 0.92rem; color: var(--ink-2); }
 @media (max-width: 900px) { .story-photo { max-width: 260px; margin-top: 1.25rem; } }
 .story-text { align-content: start; }
