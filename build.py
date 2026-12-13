@@ -108,6 +108,11 @@ PAGES = [
          title="Automatizace a zavádění AI do firem | Advenue digital",
          description="Automatizace v Make, AI chatboti, hlasoví asistenti a zavedení AI do týmu. "
                      "Ušetříme vašemu týmu čas díky chytrým automatizacím."),
+    dict(src="ai-pro-stavebni-firmy", path="/ai-pro-stavebni-firmy/", kind="service",
+         nav="sluzby", crumbs=[HOME, SERVICES], service="AI a automatizace pro stavební firmy",
+         title="AI a automatizace pro stavební firmy | Advenue digital",
+         description="Cash flow, nové zakázky, rychlá odpověď zákazníkům, méně papírování, "
+                     "hlídání harmonogramu, kontrola kvality a rychlejší rozpočty s AI."),
     dict(src="e-mail-marketing", path="/e-mail-marketing/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES], service="E-mail marketing",
          title="E-mail marketing a automatizace | Advenue digital",
@@ -274,6 +279,7 @@ FOOTER = """<footer>
       <a href="/generovani-poptavek/">Generování poptávek</a>
       <a href="/naborovy-marketing/">Náborový marketing</a>
       <a href="/automatizace-a-ai/">Automatizace a AI</a>
+      <a href="/ai-pro-stavebni-firmy/">AI pro stavební firmy</a>
       <a href="/e-mail-marketing/">E-mail marketing</a>
       <a href="/weby-e-shopy-vyvoj-aplikaci/">Weby a aplikace</a>
     </div>
