@@ -990,3 +990,10 @@ html, body { overflow-x: clip; }
   .hero-visual { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .lock-note { animation: none; } }
+
+/* Portrait under the story heading (O nás, construction page) */
+.story-photo { margin: 1.75rem 0 0; display: grid; gap: 0.6rem; max-width: 340px; }
+.story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; background: var(--mist); }
+.story-photo figcaption { font-size: 0.92rem; color: var(--ink-2); }
+@media (max-width: 900px) { .story-photo { max-width: 260px; margin-top: 1.25rem; } }
+.story-text { align-content: start; }
