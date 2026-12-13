@@ -76,25 +76,34 @@
           </ul>
         </div>
         <!-- Místo pro video k této sekci -->
-        <div class="service-visual" aria-hidden="true">
-          <div class="label">Jak to funguje</div>
-          <ol class="flow">
-            <li>
-              <span class="node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8l1-5.5Z" stroke-linejoin="round"/></svg></span>
-              <div class="step"><span class="label">Spouštěč</span>Někdo hledá „rekonstrukce domu Praha-východ“</div>
-            </li>
-            <li>
-              <span class="node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span>
-              <div class="step"><span class="label">Reklama</span>Vaše firma je mezi prvními výsledky</div>
-            </li>
-            <li>
-              <span class="node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l1.8 1.8M10.2 10.2 12 12M12 4l-1.8 1.8M5.8 10.2 4 12" stroke-linecap="round"/></svg></span>
-              <div class="step"><span class="label">Poptávka</span><div class="mail">Nová poptávka: rekonstrukce koupelny<small>Termín: jaro 2027, rozpočet do 400 tis. Kč</small></div></div>
-            </li>
-            <li>
-              <span class="node"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="step"><span class="label">Výsledek</span>Poptávka je u vás do minuty</div>
-            </li>
+        <div class="service-visual scene" aria-hidden="true">
+          <div class="scene-stage">
+            <svg class="scene-bg" viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M10 250h380M40 250v-70l45-36 45 36v70M70 250v-34h30v34"/>
+              <path d="M230 250V150l70-55 70 55v100M260 250v-55h30v55M318 175h28v24h-28zM340 118V88h16v31"/>
+            </svg>
+            <div class="phone">
+              <div class="phone-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5" stroke-linecap="round"/></svg>rekonstrukce domu Praha</div>
+              <div class="phone-hit">
+                <span class="hit-tag">Sponzorováno · vasefirma.cz</span>
+                <b>Rekonstrukce domů na klíč</b>
+                <span class="hit-stars">★★★★★ <small>4,9</small></span>
+                <span class="hit-call"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.2 1.5 6 4.6 4.8 6.2a8 8 0 0 0 5 5l1.6-1.2 3.1 1.8-.7 2.4c-.2.5-.7.8-1.2.7A12 12 0 0 1 1.3 3.4c0-.5.2-1 .7-1.2l2.2-.7Z"/></svg>Zavolat</span>
+              </div>
+              <span class="phone-ghost"></span>
+              <span class="phone-ghost phone-ghost--short"></span>
+              <span class="phone-ghost"></span>
+            </div>
+            <div class="ping">
+              <span class="ping-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="m2 4 6 5 6-5" stroke-linejoin="round"/></svg></span>
+              <span class="ping-text"><b>Nová poptávka</b><small>Rekonstrukce koupelny</small></span>
+              <span class="ping-time">teď</span>
+            </div>
+          </div>
+          <ol class="scene-steps">
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5" stroke-linecap="round"/></svg></span>Zákazník hledá</li>
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 14.5s5-4.4 5-8.2a5 5 0 0 0-10 0c0 3.8 5 8.2 5 8.2Z"/><circle cx="8" cy="6.3" r="1.8"/></svg></span>Najde vás</li>
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Poptávka u vás</li>
           </ol>
         </div>
       </article>

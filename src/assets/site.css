@@ -856,3 +856,43 @@ html, body { overflow-x: clip; }
 .process { padding-top: 3.5rem; border-top: 1px solid var(--line); }
 .process .section-head { margin-bottom: 2rem; }
 .guide-cta .more { margin-top: 0.25rem; color: var(--paper); }
+
+/* Picture-first visual (construction page): phone with a search hit + incoming lead */
+.scene { gap: 1.25rem; overflow: hidden; }
+.scene-stage { position: relative; min-height: 360px; display: grid; place-items: center; }
+.scene-bg { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; color: var(--dot); opacity: 0.22; }
+.phone { position: relative; width: 232px; background: var(--paper); border: 7px solid var(--ink); border-radius: 30px; padding: 1.4rem 0.8rem 1rem; display: grid; gap: 0.6rem; box-shadow: 0 18px 40px rgba(20, 22, 23, 0.18); transform: translateX(-18%); }
+.phone::before { content: ""; position: absolute; top: 6px; left: 50%; width: 56px; height: 6px; border-radius: 9px; background: var(--ink); transform: translateX(-50%); }
+.phone-search { display: flex; align-items: center; gap: 0.4rem; background: var(--mist); border-radius: 999px; padding: 0.45rem 0.7rem; font-size: 0.74rem; white-space: nowrap; overflow: hidden; }
+.phone-search svg { width: 12px; height: 12px; flex: none; color: var(--ink-2); }
+.phone-hit { display: grid; gap: 0.2rem; border: 2px solid var(--dot); border-radius: 14px; padding: 0.6rem 0.7rem; font-size: 0.8rem; }
+.phone-hit b { font-family: var(--f-display); font-weight: 500; font-size: 0.95rem; color: var(--azure-ink); line-height: 1.2; }
+.hit-tag { font-size: 0.66rem; color: var(--ink-2); }
+.hit-stars { color: #f0a92e; letter-spacing: 1px; }
+.hit-stars small { color: var(--ink-2); }
+.hit-call { justify-self: start; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; background: var(--dot); color: var(--paper); border-radius: 999px; padding: 0.3rem 0.75rem; font-weight: 500; }
+.hit-call svg { width: 11px; height: 11px; }
+.phone-ghost { display: block; height: 9px; border-radius: 9px; background: var(--line); }
+.phone-ghost--short { width: 62%; }
+.ping { position: absolute; right: 0.5rem; bottom: 2.2rem; display: flex; align-items: center; gap: 0.65rem; background: var(--paper); border-radius: 18px; padding: 0.75rem 0.9rem; box-shadow: 0 14px 34px rgba(20, 22, 23, 0.16); animation: ping-in 6s ease-out -1.5s infinite; }
+.ping-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--leaf); color: var(--paper); display: grid; place-items: center; flex: none; }
+.ping-icon svg { width: 20px; height: 20px; }
+.ping-text { display: grid; font-size: 0.95rem; line-height: 1.25; }
+.ping-text b { font-family: var(--f-display); font-weight: 500; }
+.ping-text small { color: var(--ink-2); font-size: 0.8rem; }
+.ping-time { align-self: start; font-size: 0.7rem; color: var(--ink-2); }
+@keyframes ping-in { 0% { opacity: 0; transform: translateY(16px) scale(0.96); } 10%, 100% { opacity: 1; transform: none; } }
+.scene-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.scene-steps li { position: relative; display: grid; justify-items: center; gap: 0.45rem; text-align: center; font-family: var(--f-display); font-weight: 500; font-size: 1rem; line-height: 1.2; }
+.service .scene-steps li::before { content: none; }
+.scene-steps li + li::after { content: "→"; position: absolute; left: -0.6rem; top: 0.8rem; color: var(--dot); font-weight: 500; }
+.scene-ico { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); color: var(--dot-ink, var(--dot)); display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--dot); }
+.scene-steps li:last-child .scene-ico { background: var(--leaf); color: var(--paper); box-shadow: none; }
+.scene-ico svg { width: 20px; height: 20px; }
+@media (max-width: 520px) {
+  .scene-stage { min-height: 330px; }
+  .phone { transform: translateX(-14%) scale(0.92); }
+  .ping { right: 0; bottom: 1.4rem; padding: 0.6rem 0.75rem; }
+  .scene-steps li { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ping { animation: none; } }
