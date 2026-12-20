@@ -123,6 +123,11 @@ PAGES = [
          title="Weby, e-shopy a vývoj aplikací na míru | Advenue digital",
          description="Weby, e-shopy a aplikace na míru, které fungují na mobilu a od prvního dne "
                      "měří výsledky. Aplikace od 25 000 Kč, hotové do 14 dnů."),
+    dict(src="tvorba-crm-na-miru", path="/tvorba-crm-na-miru/", kind="service", nav="sluzby",
+         crumbs=[HOME, SERVICES], service="Tvorba CRM na míru",
+         title="Tvorba CRM na míru bez plateb za uživatele | Advenue digital",
+         description="CRM podobné Pipedrivu nebo Raynetu, postavené na míru. Zaplatíte jednou, "
+                     "pak jen hosting, ne za každého uživatele. Návratnost do 4 měsíců."),
     dict(src="o-nas", path="/o-nas/", kind="page", nav="o-nas", crumbs=[HOME],
          title="O nás | Advenue digital",
          description="O vaše kampaně se starají seniorní specialisté a komunikujete přímo s nimi, "
@@ -282,6 +287,7 @@ FOOTER = """<footer>
       <a href="/ai-pro-stavebni-firmy/">AI pro stavební firmy</a>
       <a href="/e-mail-marketing/">E-mail marketing</a>
       <a href="/weby-e-shopy-vyvoj-aplikaci/">Weby a aplikace</a>
+      <a href="/tvorba-crm-na-miru/">CRM na míru</a>
     </div>
     <div>
       <span class="label">Agentura</span>
