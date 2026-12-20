@@ -126,8 +126,8 @@ PAGES = [
     dict(src="tvorba-crm-na-miru", path="/tvorba-crm-na-miru/", kind="service", nav="sluzby",
          crumbs=[HOME, SERVICES], service="Tvorba CRM na míru",
          title="Tvorba CRM na míru bez plateb za uživatele | Advenue digital",
-         description="CRM podobné Pipedrivu nebo Raynetu, postavené na míru. Zaplatíte jednou, "
-                     "pak jen hosting, ne za každého uživatele. Návratnost do 4 měsíců."),
+         description="CRM na míru od 30 tisíc Kč. Platíte jednorázový poplatek, pak jen hosting, "
+                     "ne za každého uživatele. Návratnost garantujeme do 4 měsíců."),
     dict(src="o-nas", path="/o-nas/", kind="page", nav="o-nas", crumbs=[HOME],
          title="O nás | Advenue digital",
          description="O vaše kampaně se starají seniorní specialisté a komunikujete přímo s nimi, "
