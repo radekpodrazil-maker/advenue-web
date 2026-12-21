@@ -127,7 +127,7 @@ PAGES = [
          crumbs=[HOME, SERVICES], service="Tvorba CRM na míru",
          title="Tvorba CRM na míru bez plateb za uživatele | Advenue digital",
          description="CRM na míru od 30 tisíc Kč. Platíte jednorázový poplatek, pak jen hosting, "
-                     "ne za každého uživatele. Návratnost garantujeme do 4 měsíců."),
+                     "ne za každého uživatele. Výpočet úspory zdarma."),
     dict(src="o-nas", path="/o-nas/", kind="page", nav="o-nas", crumbs=[HOME],
          title="O nás | Advenue digital",
          description="O vaše kampaně se starají seniorní specialisté a komunikujete přímo s nimi, "
