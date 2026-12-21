@@ -9,7 +9,11 @@
         <a class="s-ai" href="#podle-vas">Podle vašeho CRM</a>
         <a class="s-web" href="#navratnost">Návratnost do 4 měsíců</a>
         <a class="s-ai" href="#propojeni">Propojení</a>
+        <a class="s-web" href="#ai-mozek">AI mozek firmy</a>
       </nav>
+      <p class="hero-cta"><a class="btn btn--primary" href="#formular">Chci výpočet návratnosti zdarma
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a></p>
       </div>
       <!-- Hero obrázek: obchodní nástěnka v CRM -->
       <div class="hero-visual s-web" aria-hidden="true">
@@ -39,6 +43,65 @@
         </div>
       </div>
     </header>
+
+    <section class="crm-lead" id="formular">
+      <div class="crm-lead-copy">
+        <p class="label">Výpočet zdarma</p>
+        <h2>Spočítáme vám, kolik ušetříte</h2>
+        <p>Vyplňte pár údajů a ozveme se vám. Spočítáme, kolik vás stojí současné CRM a kdy se vám CRM na míru vrátí.</p>
+        <ul>
+          <li>Výpočet návratnosti zdarma</li>
+          <li>Garance návratnosti do 4 měsíců</li>
+          <li>Ozveme se do jednoho pracovního dne</li>
+        </ul>
+      </div>
+      <form class="form" id="crm-form" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="c-name">Jméno a příjmení *</label>
+            <input id="c-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="c-phone">Telefon *</label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-email">E-mail *</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="c-team">Kolik lidí máte v obchodním týmu? *</label>
+            <select id="c-team" name="team" required>
+              <option value="">Vyberte</option>
+              <option>1–3</option>
+              <option>4–10</option>
+              <option>11–25</option>
+              <option>26–50</option>
+              <option>Více než 50</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-crm">Jaké CRM teď používáte?</label>
+            <input id="c-crm" name="crm" placeholder="Např. tabulky nebo název CRM">
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="c-web">Nevyplňujte</label>
+          <input id="c-web" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="form-note" id="crm-form-error" role="alert"></p>
+        <button class="btn btn--primary" type="submit" id="crm-form-submit">Chci výpočet zdarma
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-note">Vaše údaje použijeme jen k odpovědi. Více v <a href="/ochrana-osobnich-udaju/">zásadách ochrany osobních údajů</a>.</p>
+        <div class="sent" id="crm-sent-ok" hidden>
+          <h3>Děkujeme, máme to</h3>
+          <p>Ozveme se vám do jednoho pracovního dne. Pokud spěcháte, zavolejte na +420 603 765 797.</p>
+        </div>
+      </form>
+    </section>
 
     <div class="services">
       <article class="service s-web" id="licence">
@@ -214,6 +277,39 @@
           </ol>
         </div>
       </article>
+
+      <article class="service service--flip s-ai" id="ai-mozek">
+        <div class="service-copy">
+          <p class="label tag">AI mozek firmy</p>
+          <h2>Obchod řídíte z jednoho místa</h2>
+          <p>CRM napojíme na AI mozek vaší firmy. Zeptáte se, kdo čeká na nabídku nebo jak si vede obchodník, a odpověď dostanete hned, bez proklikávání tabulek a reportů.</p>
+          <ul>
+            <li>Přehled obchodu na jednu otázku</li>
+            <li>Upozornění na zapomenuté obchody</li>
+            <li>Data z CRM, e-mailu a kalendáře na jednom místě</li>
+          </ul>
+        </div>
+        <div class="service-visual scene" aria-hidden="true">
+          <div class="scene-stage">
+            <div class="phone scene-main">
+              <div class="chat-head"><span class="chat-dot chat-dot--ai"></span><b>AI mozek firmy</b></div>
+              <div class="bubble-out">Kdo čeká na nabídku déle než 3 dny?</div>
+              <div class="bubble-in">Dva obchody: Stavby Hora (120 000 Kč) a Kavárna Lípa (12 000 Kč). Mám připravit připomínku?</div>
+              <div class="bubble-out">Ano, pošli ji Petrovi.</div>
+            </div>
+            <div class="ping ping--top">
+              <span class="ping-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ping-text"><b>Úkol vytvořen</b><small>Petr: poslat nabídky</small></span>
+              <span class="ping-time">teď</span>
+            </div>
+          </div>
+          <ol class="scene-steps">
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h12v8H6l-3 2.5V11H2z" stroke-linejoin="round"/></svg></span>Zeptáte se</li>
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg></span>AI projde CRM</li>
+            <li><span class="scene-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Máte odpověď</li>
+          </ol>
+        </div>
+      </article>
     </div>
 
     <section class="process">
@@ -256,7 +352,7 @@
 
     <div class="cta-band">
       <h2>Kolik vás stojí současné CRM? Spočítáme vám návratnost zdarma.</h2>
-      <a class="btn btn--primary" href="/kontakt/">Chci výpočet zdarma
+      <a class="btn btn--primary" href="#formular">Chci výpočet zdarma
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>

@@ -215,6 +215,63 @@
     });
   })();
 
+  // CRM landing form (/tvorba-crm-na-miru/): own Make webhook, writes to the CRM leads sheet.
+  if (document.getElementById("crm-form")) (function () {
+    var CRM_WEBHOOK_URL = "https://hook.eu2.make.com/o96g10ezwbwkzzlcthgabkjjp9ixqp5t";
+    var form = document.getElementById("crm-form");
+    var err = document.getElementById("crm-form-error");
+    var btn = document.getElementById("crm-form-submit");
+    var ok = document.getElementById("crm-sent-ok");
+    var label = btn.firstChild.nodeValue;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var el = form.elements, problems = [], firstBad = null;
+      function check(good, field, msg) { if (!good) { problems.push(msg); firstBad = firstBad || field; } }
+      check(el.name.value.trim(), el.name, "vyplňte jméno");
+      check(el.phone.value.replace(/\D/g, "").length >= 9, el.phone, "zadejte telefon");
+      check(el.email.value.trim() && el.email.checkValidity(), el.email, "zadejte platný e-mail");
+      check(el.team.value, el.team, "vyberte velikost týmu");
+      if (problems.length) {
+        var last = problems.pop();
+        err.textContent = "Ještě prosím " + (problems.length ? problems.join(", ") + " a " : "") + last + ".";
+        firstBad.focus();
+        return;
+      }
+      err.textContent = "";
+      if (el.website.value) { ok.hidden = false; return; }
+      var q = new URLSearchParams(location.search);
+      var data = {
+        zdroj: "Web",
+        jmeno: el.name.value.trim(),
+        email: el.email.value.trim(),
+        telefon: el.phone.value.trim(),
+        tym: el.team.value,
+        crm: el.crm.value.trim(),
+        stranka: location.href,
+        odeslano: new Date().toISOString()
+      };
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"].forEach(function (k) { data[k] = q.get(k) || ""; });
+      btn.disabled = true;
+      btn.firstChild.nodeValue = "Odesílám… ";
+      var ctrl = "AbortController" in window ? new AbortController() : null;
+      var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 10000);
+      fetch(CRM_WEBHOOK_URL, { method: "POST", body: new URLSearchParams(data), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          clearTimeout(timer);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", lead_services: "CRM na míru" });
+          form.reset();
+          ok.hidden = false;
+          ok.scrollIntoView({ block: "nearest" });
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          err.textContent = "Odeslání se nepovedlo. Zavolejte nám prosím na +420 603 765 797 nebo napište na info@advenue.cz.";
+        })
+        .then(function () { btn.disabled = false; btn.firstChild.nodeValue = label; });
+    });
+  })();
+
   // Cookie consent: show the bar until the visitor decides; the footer link reopens it.
   (function () {
     var bar = document.getElementById("cookies");
